@@ -3,3 +3,4 @@
 report/report.html
 report/build_report.py
 report/assets/
+report/stamp_pages.py
