@@ -1,0 +1,389 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Temperature Converter - Mini Project Report</title><style>
+@page { size: A4; margin: 25.4mm; @bottom-center { content: counter(page); font-family: "Times New Roman", serif; font-size: 11pt; } }
+body { font-family: "Times New Roman", Times, serif; font-size: 12pt; line-height: 1.5; color: #000; margin: 0; }
+p { margin: 0 0 8pt; text-align: justify; }
+h1 { font-size: 14pt; font-weight: bold; margin: 18pt 0 8pt; break-after: avoid; }
+h2 { font-size: 12pt; font-weight: bold; margin: 10pt 0 5pt; break-after: avoid; }
+ul, ol { margin: 0 0 8pt; padding-left: 24pt; break-inside: avoid; }
+tr { break-inside: avoid; }
+table.t { break-inside: avoid; border-collapse: collapse; width: 100%; margin: 4pt 0 12pt; line-height: 1.3; font-size: 11pt; }
+table.t th, table.t td { border: 1px solid #000; padding: 3pt 6pt; vertical-align: top; text-align: left; }
+table.t th { background: #e6e6e6; }
+pre { font-family: "Courier New", monospace; line-height: 1.15; margin: 4pt 0 10pt; white-space: pre-wrap; text-align: left; }
+pre.code { font-size: 9pt; }
+pre.alg { font-size: 10pt; line-height: 1.3; }
+pre.out { font-size: 9pt; background: #f4f4f4; border: 1px solid #bbb; padding: 6pt 8pt; }
+figure { margin: 8pt 0 12pt; text-align: center; break-inside: avoid; }
+figure img { border: 1px solid #999; }
+figcaption { font-size: 11pt; line-height: 1.3; margin-top: 3pt; }
+.cover { text-align: center; line-height: 1.3; }
+.cover table { border-collapse: collapse; margin: 0 auto; }
+.cover td, .cover th { padding: 2pt 14pt; text-align: left; }
+.pb { break-before: page; }
+code { font-family: "Courier New", monospace; font-size: 10.5pt; }
+</style></head><body>
+
+<div class="cover">
+<div style="font-size:16pt;font-weight:bold;margin-top:6pt">Bannari Amman Institute of Technology</div>
+<div style="margin-top:4pt">Sathyamangalam, Tamil Nadu</div>
+<div style="font-size:13pt;margin-top:4pt">Department of [Department Name]</div>
+<div style="margin:30pt 0"><img src="assets/logo.png" style="width:115pt"></div>
+<div style="font-size:14pt;font-weight:bold">26GE005 Problem Solving Using C</div>
+<div style="font-size:14pt;font-weight:bold;margin-bottom:26pt">Mini Project Report</div>
+<div style="font-size:17pt;font-weight:bold">TEMPERATURE CONVERTER (CELSIUS &ndash; FAHRENHEIT)</div>
+<div style="font-size:13pt;font-style:italic;margin-bottom:34pt">using Conditional Statements and Type Conversion in C</div>
+<div style="font-weight:bold;margin-bottom:8pt">Submitted by</div>
+<table class="t" style="width:90%;margin:0 auto 34pt"><tr><th style="width:8%">No.</th><th>Name of the student</th><th>Register number</th></tr><tr><td style='text-align:center'>1</td><td>Prabhav Nandhan S</td><td>[Register no.]</td></tr><tr><td style='text-align:center'>2</td><td>Nagul Pranav</td><td>[Register no.]</td></tr><tr><td style='text-align:center'>3</td><td>Nagul Prabhukumar</td><td>[Register no.]</td></tr></table>
+<div>Team number: [Team no.]</div>
+<div>Course faculty: [Faculty name]</div>
+<div>Academic year 2026&ndash;27 &nbsp;|&nbsp; Semester I</div>
+<div>Date of submission: 26.12.2026</div>
+</div>
+
+<h1 class="pb">1. Abstract</h1>
+<p>This mini project is a menu-driven temperature converter written in C. It converts a temperature from Celsius to Fahrenheit and from Fahrenheit to Celsius, prints a conversion table for a range of Celsius values, and gives a whole-number result on request. Conditional statements (<code>if</code>, <code>else if</code>, <code>else</code>) are used to select the menu option, validate the input, reject temperatures below absolute zero and describe each temperature as freezing, cold, pleasant, warm, hot or boiling. A <code>switch</code> statement runs the chosen menu option. Type conversion is used so that the factor 9/5 is calculated as a decimal value and so that a result can be rounded with an explicit cast. The program is split into small functions and checks that the user typed a number. The project uses data types, operators, decision making, loops and functions from the C programming syllabus.</p>
+
+<h1>2. Introduction</h1>
+<h2>2.1 Problem statement</h2>
+<p>Celsius is used in most countries while Fahrenheit is used in a few others, so people often need to convert between the two. Doing it by hand is slow and the common mistake of writing 9/5 as integer division gives wrong answers. A simple program is needed that converts both ways, rejects impossible or badly typed values, and can be used repeatedly without restarting.</p>
+<h2>2.2 Objectives</h2>
+<ul>
+<li>To convert Celsius to Fahrenheit and Fahrenheit to Celsius accurately.</li>
+<li>To use <code>if-else</code> statements for decision making and input validation.</li>
+<li>To apply implicit and explicit type conversion correctly.</li>
+<li>To build the program as small reusable functions with a menu-driven interface.</li>
+</ul>
+<h2>2.3 Scope and limitations</h2>
+<p>The program converts one temperature at a time, or a range of Celsius values in table mode, in a text console. Only the Celsius and Fahrenheit scales are supported. Results are shown to two decimal places and the conversion table works with whole-number Celsius values. Kelvin, saving history to a file and a graphical interface are not included and are listed as future enhancements.</p>
+
+<h1>3. System Requirements</h1>
+<table class="t"><tr><th style=width:32%>Item</th><th style=width:68%>Requirement</th></tr><tr><td>Processor and memory</td><td>Any computer able to run a C compiler, 2 GB RAM</td></tr><tr><td>Operating system</td><td>Windows, Linux or macOS</td></tr><tr><td>Compiler</td><td>GCC (MinGW on Windows) or any ANSI C compiler</td></tr><tr><td>Editor / IDE</td><td>VS Code, Code::Blocks or any text editor</td></tr><tr><td>Version control</td><td>Git and GitHub</td></tr></table>
+<p>To compile and run: <code>gcc -Wall -Wextra -o temperature_converter temperature_converter.c</code> and then <code>./temperature_converter</code>.</p>
+
+<h1>4. Syllabus Concepts Used</h1>
+<table class="t"><tr><th style=width:30%>Concept</th><th style=width:55%>Where it is used</th><th style=width:15%>Syllabus module</th></tr><tr><td>Data types, operators and expressions</td><td><code>float</code> temperatures, <code>int</code> menu choice, arithmetic in the conversion formulas, relational operators in the conditions</td><td>Module 1</td></tr><tr><td>Type conversion</td><td><code>9.0 / 5.0</code> (implicit), an <code>int</code> passed to a <code>float</code> parameter, and the <code>(int)</code> cast when rounding</td><td>Module 1</td></tr><tr><td>Decision making (if, else if, else)</td><td><code>weather()</code> ladder, absolute zero checks, table checks</td><td>Module 1</td></tr><tr><td>switch statement</td><td>Menu options 1 to 5 in <code>main()</code></td><td>Module 1</td></tr><tr><td>Looping</td><td><code>do-while</code> menu loop, <code>for</code> loop that prints the table</td><td>Module 1</td></tr><tr><td>Functions</td><td>Separate functions for the two conversions and for the weather message, with parameters and return values</td><td>Module 2</td></tr></table>
+
+<h1>5. System Design</h1>
+<h2>5.1 Constants and data</h2>
+<table class="t"><tr><th style=width:22%>Name</th><th style=width:26%>Type</th><th style=width:52%>Description</th></tr><tr><td><code>c</code>, <code>f</code></td><td><code>float</code></td><td>Temperature in Celsius and Fahrenheit</td></tr><tr><td><code>choice</code></td><td><code>int</code></td><td>Menu option selected by the user</td></tr><tr><td><code>start</code>, <code>end</code>, <code>step</code></td><td><code>int</code></td><td>Range and step of the conversion table</td></tr><tr><td><code>i</code></td><td><code>int</code></td><td>Loop counter of the conversion table (Celsius value)</td></tr><tr><td><code>rounded</code></td><td><code>int</code></td><td>Fahrenheit value rounded to a whole number</td></tr></table>
+<h2>5.2 Functions</h2>
+<table class="t"><tr><th style=width:36%>Function</th><th style=width:64%>Purpose</th></tr><tr><td><code>main()</code></td><td>Shows the menu, reads the choice and uses a <code>switch</code> to run the chosen option until Exit; the table and rounding options are written inside it</td></tr><tr><td><code>celsius_to_fahrenheit()</code></td><td>Returns C &times; 9.0 / 5.0 + 32</td></tr><tr><td><code>fahrenheit_to_celsius()</code></td><td>Returns (F &minus; 32) &times; 5.0 / 9.0</td></tr><tr><td><code>weather()</code></td><td>Uses an if-else ladder to print the temperature range</td></tr></table>
+<h2>5.3 Conversion rules</h2>
+<p>F = C &times; 9/5 + 32 and C = (F &minus; 32) &times; 5/9. Absolute zero is &minus;273.15 &deg;C or &minus;459.67 &deg;F and nothing can be colder, so lower values are rejected. Weather description (in &deg;C): up to 0 Freezing, below 15 Cold, below 25 Pleasant, below 35 Warm, below 100 Hot, otherwise Boiling or above. For 37 &deg;C: F = 37 &times; 9.0 / 5.0 + 32 = 98.60.</p>
+<h2>5.4 Algorithm</h2>
+<pre class="alg">Step 1: Start
+Step 2: Display the menu and read the choice
+          If a number was not typed, print "Invalid input" and go to Step 9
+Step 3: If choice = 1
+          Read c; if it is not a number, print "Invalid input" and go to Step 9
+          If c &lt; -273.15, show error and go to Step 2
+          f = c * 9.0 / 5.0 + 32; print c, f and the weather
+Step 4: If choice = 2
+          Read f; if it is not a number, print "Invalid input" and go to Step 9
+          If f &lt; -459.67, show error and go to Step 2
+          c = (f - 32) * 5.0 / 9.0; print f, c and the weather
+Step 5: If choice = 3, read start, end and step; check step &gt; 0,
+          start &lt;= end and start &gt;= -273; for i = start to end
+          in steps of step, print i and its Fahrenheit value
+Step 6: If choice = 4, read c, convert to Fahrenheit, round the result
+          with a cast to int and print it
+Step 7: If choice = 5, print "Goodbye!" and go to Step 9
+Step 8: For any other choice print "Invalid choice" and go to Step 2
+Step 9: Stop</pre>
+<h2>5.5 Flowchart</h2>
+<figure>
+<svg viewBox="0 0 1040 625" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Times New Roman, serif" font-size="15" text-anchor="middle">
+<defs><marker id="ar" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<g fill="#fff" stroke="#000" stroke-width="1.4">
+<ellipse cx="810" cy="28" rx="50" ry="20"/>
+<polygon points="740,82 930,82 880,138 690,138"/>
+<polygon points="490,191 570,225 490,259 410,225"/>
+<rect x="28" y="340" width="164" height="60"/><rect x="218" y="340" width="164" height="60"/>
+<rect x="408" y="340" width="164" height="60"/><rect x="598" y="340" width="164" height="60"/>
+<rect x="788" y="340" width="164" height="60"/>
+<polygon points="490,466 580,500 490,534 400,500"/>
+<ellipse cx="490" cy="595" rx="50" ry="20"/>
+</g>
+<g fill="none" stroke="#000" stroke-width="1.4" marker-end="url(#ar)">
+<path d="M810,48 V82"/>
+<path d="M810,138 V170 H490 V191"/>
+<path d="M490,259 V300"/>
+<path d="M110,300 V340"/><path d="M300,300 V340"/><path d="M490,300 V340"/><path d="M680,300 V340"/><path d="M870,300 V340"/>
+<path d="M570,225 H990 V500 H580"/>
+<path d="M490,440 V466"/>
+<path d="M400,500 H18 V110 H720"/>
+<path d="M490,534 V575"/>
+</g>
+<g fill="none" stroke="#000" stroke-width="1.4">
+<path d="M110,300 H870"/>
+<path d="M110,400 V440 H870 M300,400 V440 M490,400 V440 M680,400 V440 M870,400 V440"/>
+</g>
+<text x="810" y="33">Start</text>
+<text x="810" y="106">Display menu</text><text x="810" y="126">Read choice</text>
+<text x="490" y="230">Choice?</text>
+<text x="110" y="366">Celsius to Fahrenheit</text><text x="110" y="386">(validate, convert)</text>
+<text x="300" y="366">Fahrenheit to Celsius</text><text x="300" y="386">(validate, convert)</text>
+<text x="490" y="366">Conversion table</text><text x="490" y="386">(for loop, step)</text>
+<text x="680" y="366">Rounded result</text><text x="680" y="386">(cast to int)</text>
+<text x="870" y="366">Invalid choice</text><text x="870" y="386">message</text>
+<text x="490" y="505">choice = 5?</text>
+<text x="490" y="600">Stop</text>
+<g font-size="13">
+<text x="124" y="322">1</text><text x="314" y="322">2</text><text x="504" y="322">3</text><text x="694" y="322">4</text><text x="890" y="322">other</text>
+<text x="780" y="217">5</text><text x="205" y="492">No</text><text x="506" y="557">Yes</text>
+</g>
+</svg>
+<figcaption>Figure 1: Flowchart of the Temperature Converter</figcaption></figure>
+
+<h1 class="pb">6. Implementation</h1>
+<h2>6.1 Type conversion and input handling</h2>
+<p>In the formula, <code>9.0 / 5.0</code> is written with decimal points. With integers, <code>9 / 5</code> would be 1 and every answer would be wrong. For rounding, the value is shifted by 0.5 (or &minus;0.5 for negative numbers) and then cast with <code>(int)</code>, which drops the decimal part and so rounds to the nearest whole number. When an <code>int</code> value such as the table counter is given to a function that takes a <code>float</code>, C converts it automatically. For input, <code>scanf()</code> returns how many values it read. If it does not return 1, the user typed text instead of a number, so the program prints an error message and stops.</p>
+<h2>6.2 Source code</h2>
+<p>GitHub repository: https://github.com/cyberxz123-cyber/CminiprojectTempConverter</p>
+<p>File: temperature_converter.c</p>
+<pre class="code">/*
+ * Temperature Converter (Celsius &lt;-&gt; Fahrenheit) using Conditional Statements
+ * 26GE005 Problem Solving Using C - Mini Project
+ *
+ * Concepts used: if-else, switch, loops, functions, type conversion.
+ */
+
+#include &lt;stdio.h&gt;
+
+/* Celsius to Fahrenheit: F = C * 9/5 + 32 */
+float celsius_to_fahrenheit(float c)
+{
+    float f;
+
+    /* 9.0 / 5.0 and not 9 / 5, because 9 / 5 is 1 in integer division */
+    f = c * 9.0 / 5.0 + 32;
+    return f;
+}
+
+/* Fahrenheit to Celsius: C = (F - 32) * 5/9 */
+float fahrenheit_to_celsius(float f)
+{
+    float c;
+
+    c = (f - 32) * 5.0 / 9.0;
+    return c;
+}
+
+/* prints what the weather is like for a temperature in Celsius */
+void weather(float c)
+{
+    if (c &lt;= 0)
+        printf(&quot;Weather: Freezing\n&quot;);
+    else if (c &lt; 15)
+        printf(&quot;Weather: Cold\n&quot;);
+    else if (c &lt; 25)
+        printf(&quot;Weather: Pleasant\n&quot;);
+    else if (c &lt; 35)
+        printf(&quot;Weather: Warm\n&quot;);
+    else if (c &lt; 100)
+        printf(&quot;Weather: Hot\n&quot;);
+    else
+        printf(&quot;Weather: Boiling or above\n&quot;);
+}
+
+int main()
+{
+    int choice, start = 0, end = 0, step = 0, i, rounded;
+    float c, f;
+
+    do {
+        printf(&quot;\n=========== TEMPERATURE CONVERTER ===========\n&quot;);
+        printf(&quot; 1. Celsius to Fahrenheit\n&quot;);
+        printf(&quot; 2. Fahrenheit to Celsius\n&quot;);
+        printf(&quot; 3. Conversion table (Celsius to Fahrenheit)\n&quot;);
+        printf(&quot; 4. Celsius to Fahrenheit, rounded to whole number\n&quot;);
+        printf(&quot; 5. Exit\n&quot;);
+        printf(&quot;=============================================\n&quot;);
+        printf(&quot;Enter your choice: &quot;);
+        if (scanf(&quot;%d&quot;, &amp;choice) != 1) {
+            printf(&quot;Invalid input. Please enter a number.\n&quot;);
+            return 0;
+        }
+
+        switch (choice) {
+        case 1:
+            printf(&quot;Enter temperature in Celsius: &quot;);
+            if (scanf(&quot;%f&quot;, &amp;c) != 1) {
+                printf(&quot;Invalid input. Please enter a number.\n&quot;);
+                return 0;
+            }
+            if (c &lt; -273.15)
+                printf(&quot;Error: %.2f C is below absolute zero (-273.15 C).\n&quot;, c);
+            else {
+                f = celsius_to_fahrenheit(c);
+                printf(&quot;%.2f C = %.2f F\n&quot;, c, f);
+                weather(c);
+            }
+            break;
+
+        case 2:
+            printf(&quot;Enter temperature in Fahrenheit: &quot;);
+            if (scanf(&quot;%f&quot;, &amp;f) != 1) {
+                printf(&quot;Invalid input. Please enter a number.\n&quot;);
+                return 0;
+            }
+            if (f &lt; -459.67)
+                printf(&quot;Error: %.2f F is below absolute zero (-459.67 F).\n&quot;, f);
+            else {
+                c = fahrenheit_to_celsius(f);
+                printf(&quot;%.2f F = %.2f C\n&quot;, f, c);
+                weather(c);
+            }
+            break;
+
+        case 3:
+            printf(&quot;Start (C): &quot;);
+            scanf(&quot;%d&quot;, &amp;start);
+            printf(&quot;End (C):   &quot;);
+            scanf(&quot;%d&quot;, &amp;end);
+            printf(&quot;Step (C):  &quot;);
+            scanf(&quot;%d&quot;, &amp;step);
+            if (step &lt;= 0 || start &gt; end)
+                printf(&quot;Need step &gt; 0 and start &lt;= end.\n&quot;);
+            else if (start &lt; -273)
+                printf(&quot;Error: start is below absolute zero.\n&quot;);
+            else {
+                printf(&quot;\n  Celsius | Fahrenheit\n&quot;);
+                printf(&quot; ---------+-----------\n&quot;);
+                for (i = start; i &lt;= end; i = i + step) {
+                    f = celsius_to_fahrenheit(i);   /* int is converted to float */
+                    printf(&quot; %8d | %9.2f\n&quot;, i, f);
+                }
+            }
+            break;
+
+        case 4:
+            printf(&quot;Enter temperature in Celsius: &quot;);
+            if (scanf(&quot;%f&quot;, &amp;c) != 1) {
+                printf(&quot;Invalid input. Please enter a number.\n&quot;);
+                return 0;
+            }
+            if (c &lt; -273.15)
+                printf(&quot;Error: %.2f C is below absolute zero (-273.15 C).\n&quot;, c);
+            else {
+                f = celsius_to_fahrenheit(c);
+                /* (int) cast drops the decimal part, so add 0.5 first to round */
+                if (f &gt;= 0)
+                    rounded = (int)(f + 0.5);
+                else
+                    rounded = (int)(f - 0.5);
+                printf(&quot;%.2f C = %.2f F, about %d F when rounded\n&quot;, c, f, rounded);
+            }
+            break;
+
+        case 5:
+            printf(&quot;Goodbye!\n&quot;);
+            break;
+
+        default:
+            printf(&quot;Invalid choice. Please enter 1-5.\n&quot;);
+        }
+    } while (choice != 5);
+
+    return 0;
+}
+</pre>
+
+<h1 class="pb">7. Testing and Results</h1>
+<h2>7.1 Test cases</h2>
+<table class="t"><tr><th>No.</th><th>Test</th><th>Input</th><th>Expected result</th><th>Result</th></tr><tr><td>1</td><td>Celsius to Fahrenheit, freezing point</td><td>1, 0</td><td>0.00 C = 32.00 F (Freezing)</td><td>Pass</td></tr>
+<tr><td>2</td><td>Celsius to Fahrenheit, boiling point</td><td>1, 100</td><td>100.00 C = 212.00 F</td><td>Pass</td></tr>
+<tr><td>3</td><td>Celsius to Fahrenheit, body temperature</td><td>1, 37</td><td>37.00 C = 98.60 F</td><td>Pass</td></tr>
+<tr><td>4</td><td>Both scales meet</td><td>1, -40</td><td>-40.00 C = -40.00 F</td><td>Pass</td></tr>
+<tr><td>5</td><td>Fahrenheit to Celsius</td><td>2, 98.6</td><td>98.60 F = 37.00 C</td><td>Pass</td></tr>
+<tr><td>6</td><td>Fahrenheit freezing point</td><td>2, 32</td><td>32.00 F = 0.00 C (Freezing)</td><td>Pass</td></tr>
+<tr><td>7</td><td>Below absolute zero (Celsius)</td><td>1, -300</td><td>Error: below absolute zero</td><td>Pass</td></tr>
+<tr><td>8</td><td>Below absolute zero (Fahrenheit)</td><td>2, -500</td><td>Error: below absolute zero</td><td>Pass</td></tr>
+<tr><td>9</td><td>Text instead of a number</td><td>1, abc</td><td>Invalid input message</td><td>Pass</td></tr>
+<tr><td>10</td><td>Letter as menu choice</td><td>x</td><td>Invalid input message, program stops</td><td>Pass</td></tr>
+<tr><td>11</td><td>Conversion table</td><td>3, 0, 40, 10</td><td>Table of 5 rows, 32 to 104 F</td><td>Pass</td></tr>
+<tr><td>12</td><td>Table with step 0</td><td>3, 0, 40, 0</td><td>Message: need step &gt; 0</td><td>Pass</td></tr>
+<tr><td>13</td><td>Rounded to whole number</td><td>4, 36.6</td><td>About 98 F (97.88 rounded)</td><td>Pass</td></tr>
+<tr><td>14</td><td>Invalid menu choice</td><td>7</td><td>Invalid choice message</td><td>Pass</td></tr>
+<tr><td>15</td><td>Exit</td><td>5</td><td>Goodbye! and program ends</td><td>Pass</td></tr></table>
+<p>Each test was run on the compiled program and the output was checked against the expected result.</p>
+<h2 class="pb">7.2 Sample output</h2>
+<p>The screen output of one complete run is shown below. The menu is shown in full once and marked where it appears again.</p>
+<pre class="out">=========== TEMPERATURE CONVERTER ===========
+ 1. Celsius to Fahrenheit
+ 2. Fahrenheit to Celsius
+ 3. Conversion table (Celsius to Fahrenheit)
+ 4. Celsius to Fahrenheit, rounded to whole number
+ 5. Exit
+=============================================
+Enter your choice: 1
+Enter temperature in Celsius: 37
+37.00 C = 98.60 F
+Weather: Hot
+
+[menu displayed again]
+Enter your choice: 2
+Enter temperature in Fahrenheit: 98.6
+98.60 F = 37.00 C
+Weather: Hot
+
+[menu displayed again]
+Enter your choice: 1
+Enter temperature in Celsius: -300
+Error: -300.00 C is below absolute zero (-273.15 C).
+
+[menu displayed again]
+Enter your choice: 3
+Start (C): 0
+End (C):   40
+Step (C):  10
+
+  Celsius | Fahrenheit
+ ---------+-----------
+        0 |     32.00
+       10 |     50.00
+       20 |     68.00
+       30 |     86.00
+       40 |    104.00
+
+[menu displayed again]
+Enter your choice: 3
+Start (C): 0
+End (C):   40
+Step (C):  0
+Need step &gt; 0 and start &lt;= end.
+
+[menu displayed again]
+Enter your choice: 4
+Enter temperature in Celsius: 36.6
+36.60 C = 97.88 F, about 98 F when rounded
+
+[menu displayed again]
+Enter your choice: 7
+Invalid choice. Please enter 1-5.
+
+[menu displayed again]
+Enter your choice: 5
+Goodbye!</pre>
+<h2>7.3 Screenshots</h2>
+<figure><img src="../screenshots/1_celsius_to_fahrenheit.png" style="width:78%"><figcaption>Figure 2: Celsius to Fahrenheit</figcaption></figure>
+<figure><img src="../screenshots/2_fahrenheit_to_celsius.png" style="width:78%"><figcaption>Figure 3: Fahrenheit to Celsius</figcaption></figure>
+<figure><img src="../screenshots/3_conversion_table.png" style="width:78%"><figcaption>Figure 4: Conversion table</figcaption></figure>
+<figure><img src="../screenshots/4_invalid_input.png" style="width:78%"><figcaption>Figure 5: Below absolute zero and a wrong menu choice</figcaption></figure>
+
+<h1>8. Conclusion and Future Enhancements</h1>
+<p>The program converts temperatures correctly in both directions, matches the standard reference points (0 &deg;C = 32 &deg;F, 100 &deg;C = 212 &deg;F and &minus;40 in both scales) and handles wrong input with clear messages. The work gave the team practice in conditional statements, the switch statement, type conversion, functions and loops in C.</p>
+<p>Possible improvements are: adding the Kelvin and Rankine scales, saving the conversion history to a file, converting a list of temperatures read from a file, and building a graphical interface.</p>
+
+<h1>9. References</h1>
+<ol>
+<li>Kernighan, B. W. and Ritchie, D. M., The C Programming Language, Prentice Hall, 2nd Edition.</li>
+<li>Reema Thareja, Programming in C, Oxford University Press, Second Edition, 2016.</li>
+<li>Kanetkar, Y. P., Let Us C, BPB Publications.</li>
+<li>C standard library reference (printf, scanf), https://en.cppreference.com/w/c</li>
+<li>GNU Compiler Collection documentation, https://gcc.gnu.org/onlinedocs/</li>
+</ol>
+
+<h1>Appendix A: Team Contribution</h1>
+<table class="t"><tr><th style=width:30%>Team member</th><th style=width:70%>Work done</th></tr><tr><td>Prabhav Nandhan S</td><td>Program design, menu loop and conversion functions, GitHub repository</td></tr><tr><td>Nagul Pranav</td><td>Input validation, absolute zero checks, conversion table and rounded output, testing</td></tr><tr><td>Nagul Prabhukumar</td><td>Algorithm and flowchart, screenshots, README and report writing</td></tr></table>
+</body></html>
