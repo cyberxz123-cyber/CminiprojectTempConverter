@@ -53,6 +53,6 @@ gcc -Wall -Wextra -o temperature_converter temperature_converter.c
 
 | Name | Roll No. |
 |---|---|
-| Prabhav Nandhan S | - |
-| Nagul Pranav | - |
-| Nagul Prabhukumar | - |
+| Prabhav Nandhan S | 7376261CS317 |
+| Nagul Pranav | 7376261CS297 |
+| Nagul Prabhukumar | 7376261CS296 |
