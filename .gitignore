@@ -1,2 +1,5 @@
 *.exe
 *.o
+report/report.html
+report/build_report.py
+report/assets/
